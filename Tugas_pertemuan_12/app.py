@@ -10,7 +10,7 @@ def muat_data(path):
     return pd.read_csv(path)
 
 # Membaca file CSV langsung dari folder proyek
-df = muat_data("pengeluaran.csv")
+df = muat_data(path_csv)
 
 # --- BAGIAN SIDEBAR (FILTER) ---
 st.sidebar.header("Filter Data")
