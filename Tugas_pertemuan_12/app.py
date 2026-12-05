@@ -1,13 +1,17 @@
+import os
 import streamlit as st
 import pandas as pd
 
-# Judul utama dashboard
 st.title("Dashboard Pengeluaran Bulanan")
 
-# Fungsi memuat data CSV dengan cache agar tidak dibaca ulang tiap rerun
+folder_saat_ini = os.path.dirname(__file__)
+path_csv = os.path.join(folder_saat_ini, "pengeluaran.csv")
+
 @st.cache_data
 def muat_data(path):
     return pd.read_csv(path)
+
+df = muat_data(path_csv)
 
 # Membaca file CSV langsung dari folder proyek
 df = muat_data(path_csv)
